@@ -1,0 +1,584 @@
+2026-04-16 15:37:16,468 - agent - ERROR - prompt_loader.py:30 - [load_rag_prompt]解析系统提示词出错,[Errno 2] No such file or directory: 'D:\\python\\AI大模型RAG与智能体开发\\prompts/rag_summarize_prompt.txt'
+2026-04-16 15:37:48,058 - agent - ERROR - prompt_loader.py:30 - [load_rag_prompt]解析系统提示词出错,[Errno 2] No such file or directory: 'D:\\python\\AI大模型RAG与智能体开发\\prompts/rag_summarize_prompt.txt'
+2026-04-16 15:40:12,079 - agent - ERROR - prompt_loader.py:30 - [load_rag_prompt]解析系统提示词出错,[Errno 2] No such file or directory: 'D:\\python\\AI大模型RAG与智能体开发\\prompts/rag_summarize_prompt.txt'
+2026-04-16 15:41:44,819 - agent - ERROR - prompt_loader.py:30 - [load_rag_prompt]解析系统提示词出错,[Errno 2] No such file or directory: 'D:\\python\\AI大模型RAG与智能体开发\\prompts/rag_summarize_prompt.txt'
+2026-04-16 15:43:33,370 - agent - ERROR - prompt_loader.py:30 - [load_rag_prompt]解析系统提示词出错,[Errno 2] No such file or directory: 'D:\\python\\AI大模型RAG与智能体开发\\prompts/rag_summarize_prompt.txt'
+2026-04-16 17:50:20,748 - agent - ERROR - file_handler.py:38 - [listdir_with_allowed_type]data不是文件夹
+2026-04-16 17:50:20,749 - agent - ERROR - file_handler.py:9 - [md5计算]文件pdf不存在
+2026-04-16 17:50:20,749 - agent - ERROR - file_handler.py:12 - [md5计算]路径pdf不是文件
+2026-04-16 17:50:20,749 - agent - ERROR - file_handler.py:28 - [md5计算]文件pdf读取错误:[Errno 2] No such file or directory: 'pdf'
+2026-04-16 17:50:20,751 - agent - ERROR - vector_store.py:95 - [加载知识库]pdf内容加载失败,File path pdf is not a valid file or url
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 60, in get_file_documents
+    return pdf_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 49, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 281, in __init__
+    super().__init__(file_path, headers=headers)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 140, in __init__
+    raise ValueError("File path %s is not a valid file or url" % self.file_path)
+ValueError: File path pdf is not a valid file or url
+2026-04-16 17:50:20,767 - agent - ERROR - file_handler.py:9 - [md5计算]文件txt不存在
+2026-04-16 17:50:20,768 - agent - ERROR - file_handler.py:12 - [md5计算]路径txt不是文件
+2026-04-16 17:50:20,768 - agent - ERROR - file_handler.py:28 - [md5计算]文件txt读取错误:[Errno 2] No such file or directory: 'txt'
+2026-04-16 17:50:20,770 - agent - ERROR - vector_store.py:95 - [加载知识库]txt内容加载失败,Error loading txt
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 42, in lazy_load
+    with open(self.file_path, encoding=self.encoding) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'txt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 58, in get_file_documents
+    return txt_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 54, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 58, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading txt
+2026-04-16 17:58:08,346 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf内容加载失败,`pypdf` package not found, please install it with `pip install pypdf`
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 359, in lazy_parse
+    import pypdf
+ModuleNotFoundError: No module named 'pypdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 60, in get_file_documents
+    return pdf_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 49, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 305, in lazy_load
+    yield from self.parser.lazy_parse(blob)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 361, in lazy_parse
+    raise ImportError(
+        "`pypdf` package not found, please install it with `pip install pypdf`"
+    )
+ImportError: `pypdf` package not found, please install it with `pip install pypdf`
+2026-04-16 17:58:08,353 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容加载失败,Error loading D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 58, in get_file_documents
+    return txt_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 54, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt
+2026-04-16 17:58:08,356 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容加载失败,Error loading D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 58, in get_file_documents
+    return txt_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 54, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt
+2026-04-16 17:58:08,359 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容加载失败,Error loading D:\python\AI大模型RAG与智能体开发\data\故障排除.txt
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 2: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 58, in get_file_documents
+    return txt_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 54, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading D:\python\AI大模型RAG与智能体开发\data\故障排除.txt
+2026-04-16 17:58:08,362 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容加载失败,Error loading D:\python\AI大模型RAG与智能体开发\data\维护保养.txt
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 58, in get_file_documents
+    return txt_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 54, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading D:\python\AI大模型RAG与智能体开发\data\维护保养.txt
+2026-04-16 17:58:08,366 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容加载失败,Error loading D:\python\AI大模型RAG与智能体开发\data\选购指南.txt
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 2: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 58, in get_file_documents
+    return txt_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 54, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading D:\python\AI大模型RAG与智能体开发\data\选购指南.txt
+2026-04-16 18:02:17,246 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf内容加载失败,`pypdf` package not found, please install it with `pip install pypdf`
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 359, in lazy_parse
+    import pypdf
+ModuleNotFoundError: No module named 'pypdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 60, in get_file_documents
+    return pdf_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 49, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 305, in lazy_load
+    yield from self.parser.lazy_parse(blob)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 361, in lazy_parse
+    raise ImportError(
+        "`pypdf` package not found, please install it with `pip install pypdf`"
+    )
+ImportError: `pypdf` package not found, please install it with `pip install pypdf`
+2026-04-16 18:02:17,252 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:02:17,257 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:02:17,263 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:02:17,266 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:02:17,270 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:04:51,000 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf内容加载失败,`pypdf` package not found, please install it with `pip install pypdf`
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 359, in lazy_parse
+    import pypdf
+ModuleNotFoundError: No module named 'pypdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 76, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 60, in get_file_documents
+    return pdf_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 49, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 305, in lazy_load
+    yield from self.parser.lazy_parse(blob)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 361, in lazy_parse
+    raise ImportError(
+        "`pypdf` package not found, please install it with `pip install pypdf`"
+    )
+ImportError: `pypdf` package not found, please install it with `pip install pypdf`
+2026-04-16 18:04:51,006 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:04:51,011 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:04:51,016 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:04:51,019 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:04:51,024 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容加载失败,'ChatTongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatTongyi' object has no attribute 'embed_documents'
+2026-04-16 18:12:13,490 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf内容加载失败,'Tongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Tongyi' object has no attribute 'embed_documents'
+2026-04-16 18:12:13,497 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容加载失败,'Tongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Tongyi' object has no attribute 'embed_documents'
+2026-04-16 18:12:13,501 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容加载失败,'Tongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Tongyi' object has no attribute 'embed_documents'
+2026-04-16 18:12:13,507 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容加载失败,'Tongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Tongyi' object has no attribute 'embed_documents'
+2026-04-16 18:12:13,513 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容加载失败,'Tongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Tongyi' object has no attribute 'embed_documents'
+2026-04-16 18:12:13,518 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容加载失败,'Tongyi' object has no attribute 'embed_documents'
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\pydantic\main.py", line 1026, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'Tongyi' object has no attribute 'embed_documents'
+2026-04-16 18:16:27,804 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf内容加载失败,'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\model\tongyi_embeddings.py", line 18, in embed_documents
+    return [embedding['embedding'] for embedding in response['output']['embeddings']]
+                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-04-16 18:16:27,994 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容加载失败,'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\model\tongyi_embeddings.py", line 18, in embed_documents
+    return [embedding['embedding'] for embedding in response['output']['embeddings']]
+                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-04-16 18:16:28,222 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容加载失败,'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\model\tongyi_embeddings.py", line 18, in embed_documents
+    return [embedding['embedding'] for embedding in response['output']['embeddings']]
+                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-04-16 18:16:28,483 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容加载失败,'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\model\tongyi_embeddings.py", line 18, in embed_documents
+    return [embedding['embedding'] for embedding in response['output']['embeddings']]
+                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-04-16 18:16:28,688 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容加载失败,'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\model\tongyi_embeddings.py", line 18, in embed_documents
+    return [embedding['embedding'] for embedding in response['output']['embeddings']]
+                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-04-16 18:16:29,128 - agent - ERROR - vector_store.py:95 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容加载失败,'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 87, in load_document
+    self.vector_store.add_documents(split_document)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_core\vectorstores\base.py", line 258, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python311\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\model\tongyi_embeddings.py", line 18, in embed_documents
+    return [embedding['embedding'] for embedding in response['output']['embeddings']]
+                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2026-04-16 18:26:04,622 - agent - ERROR - vector_store.py:99 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf加载失败：`pypdf` package not found, please install it with `pip install pypdf`
+Traceback (most recent call last):
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 359, in lazy_parse
+    import pypdf
+ModuleNotFoundError: No module named 'pypdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 78, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI大模型RAG与智能体开发\rag\vector_store.py", line 60, in get_file_documents
+    return pdf_loader(read_path)
+  File "D:\python\AI大模型RAG与智能体开发\utils\file_handler.py", line 49, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 305, in lazy_load
+    yield from self.parser.lazy_parse(blob)
+  File "C:\Users\nostalgia\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 361, in lazy_parse
+    raise ImportError(
+        "`pypdf` package not found, please install it with `pip install pypdf`"
+    )
+ImportError: `pypdf` package not found, please install it with `pip install pypdf`
+2026-04-16 18:26:09,822 - agent - INFO - vector_store.py:96 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt 内容加载成功
+2026-04-16 18:26:15,754 - agent - INFO - vector_store.py:96 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt 内容加载成功
+2026-04-16 18:26:27,698 - agent - INFO - vector_store.py:96 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt 内容加载成功
+2026-04-16 18:26:34,599 - agent - INFO - vector_store.py:96 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt 内容加载成功
+2026-04-16 18:26:41,304 - agent - INFO - vector_store.py:96 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt 内容加载成功
+2026-04-16 18:54:41,306 - agent - INFO - vector_store.py:96 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf 内容加载成功
+2026-04-16 18:54:41,307 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容已经存在知识库内，跳过
+2026-04-16 18:54:41,308 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容已经存在知识库内，跳过
+2026-04-16 18:54:41,309 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容已经存在知识库内，跳过
+2026-04-16 18:54:41,310 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容已经存在知识库内，跳过
+2026-04-16 18:54:41,311 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容已经存在知识库内，跳过
+2026-04-16 19:11:42,110 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问.pdf内容已经存在知识库内，跳过
+2026-04-16 19:11:42,112 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫地机器人100问2.txt内容已经存在知识库内，跳过
+2026-04-16 19:11:42,112 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\扫拖一体机器人100问.txt内容已经存在知识库内，跳过
+2026-04-16 19:11:42,113 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\故障排除.txt内容已经存在知识库内，跳过
+2026-04-16 19:11:42,114 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\维护保养.txt内容已经存在知识库内，跳过
+2026-04-16 19:11:42,115 - agent - INFO - vector_store.py:74 - [加载知识库]D:\python\AI大模型RAG与智能体开发\data\选购指南.txt内容已经存在知识库内，跳过
